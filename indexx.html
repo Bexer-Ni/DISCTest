@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DISC Assessment (TH) — Creful Simple App</title>
+<style>
+  :root{
+    --D:#e74c3c; /* แดง */
+    --I:#f1c40f; /* เหลือง */
+    --S:#2ecc71; /* เขียว */
+    --C:#3498db; /* น้ำเงิน */
+    --bg:#f8f9fb;
+    --text:#222;
+    --muted:#6b7280;
+    --card:#ffffff;
+    --border:#e5e7eb;
+    --shadow:0 6px 20px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+    line-height:1.55;
+  }
+  header{
+    padding:18px 18px 4px;
+    background:linear-gradient(180deg, #fff, #fafbff);
+    border-bottom:1px solid var(--border);
+    position:sticky;top:0;z-index:5;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:16px}
+  h1{font-size:clamp(20px, 3.5vw, 28px);margin:6px 0 2px}
+  h2{font-size:clamp(18px, 3vw, 24px);margin:0 0 8px}
+  p.lead{color:var(--muted);margin:4px 0 0}
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px;
+    box-shadow:var(--shadow);
+  }
+  .grid{
+    display:grid;gap:14px;
+    grid-template-columns:1fr;
+  }
+  @media(min-width:900px){
+    .grid{grid-template-columns:1.2fr .8fr;}
+  }
+  .row{display:flex;gap:10px;align-items:center}
+  label{display:block;font-weight:600;margin:10px 0 6px}
+  input[type="text"]{
+    width:100%;padding:12px 14px;border:1px solid var(--border);
+    border-radius:12px;font-size:16px;background:#fff;
+  }
+  .q{
+    padding:12px 14px;border:1px solid var(--border);
+    border-radius:12px;background:#fff;margin-bottom:8px;
+  }
+  .q-title{font-weight:600;margin-bottom:6px}
+  .likert{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .likert input{display:none}
+  .likert label.btn{
+    border:1px solid var(--border);padding:8px 10px;border-radius:10px;
+    cursor:pointer;min-width:40px;text-align:center;user-select:none;background:#fff;
+  }
+  .likert input:checked + label.btn{border-color:#111;box-shadow:inset 0 0 0 2px #111}
+  .hint{color:var(--muted);font-size:14px}
+  .sticky-actions{
+    position:sticky;bottom:0;background:linear-gradient(180deg, rgba(248,249,251,0), var(--bg) 40%);
+    padding:14px 0 4px;margin-top:8px
+  }
+  button{
+    appearance:none;border:none;background:#111;color:#fff;padding:12px 16px;border-radius:10px;
+    font-weight:700;cursor:pointer
+  }
+  button.secondary{background:#fff;color:#111;border:1px solid var(--border)}
+  .pill{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;color:#111;border:1px solid var(--border);background:#fff}
+  .bar{height:14px;background:#eef1f6;border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+  .bar > span{display:block;height:100%;width:0%}
+  .bar.D > span{background:var(--D)}
+  .bar.I > span{background:var(--I)}
+  .bar.S > span{background:var(--S)}
+  .bar.C > span{background:var(--C)}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+  .legend .tag{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--border);border-radius:999px;background:#fff}
+  .dot{width:10px;height:10px;border-radius:999px;display:inline-block}
+  .D{color:var(--D)} .I{color:var(--I)} .S{color:var(--S)} .C{color:var(--C)}
+  .dot.D{background:var(--D)} .dot.I{background:var(--I)} .dot.S{background:var(--S)} .dot.C{background:var(--C)}
+  .result-cards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+  @media(min-width:720px){.result-cards{grid-template-columns:1fr 1fr}}
+  .type-card{border-left:8px solid; padding-left:12px}
+  .type-card.D{border-color:var(--D)} .type-card.I{border-color:var(--I)}
+  .type-card.S{border-color:var(--S)} .type-card.C{border-color:var(--C)}
+  .muted{color:var(--muted)}
+  .kicker{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+  .hr{height:1px;background:var(--border);margin:14px 0}
+  .footer{margin:26px 0 10px;color:var(--muted);font-size:13px;text-align:center}
+  .hide{display:none !important}
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>แบบทดสอบบุคลิกภาพ DISC (ภาษาไทย)</h1>
+      <p class="lead">ตอบคำถามสั้น ๆ เพื่อสำรวจแนวโน้มพฤติกรรมของคุณ และรับสรุปผลพร้อมคำแนะนำในการทำงานร่วมกับผู้อื่น</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <section class="card" id="section-intro">
+        <h2>เริ่มต้น</h2>
+        <label>ชื่อ - นามสกุล (สำหรับแสดงในรายงาน)</label>
+        <input id="fullName" type="text" placeholder="กรอกชื่อของคุณ" />
+        <div class="hr"></div>
+        <p class="kicker">วิธีทำ</p>
+        <ul>
+          <li>ให้คะแนนแต่ละข้อความตั้งแต่ <b>1 = ไม่จริงเลย</b> ถึง <b>5 = จริงมาก</b> ตามความเป็นจริง</li>
+          <li>ไม่มีถูกหรือผิด เลือกตามตัวตนของคุณในสถานการณ์การทำงานโดยทั่วไป</li>
+        </ul>
+        <div class="row" style="gap:8px;margin-top:6px">
+          <button onclick="startTest()">เริ่มทำแบบทดสอบ</button>
+          <button class="secondary" onclick="loadSaved()">โหลดผลที่บันทึกไว้</button>
+        </div>
+      </section>
+
+      <section class="card hide" id="section-quiz">
+        <div class="row" style="justify-content:space-between;align-items:baseline">
+          <h2>ตอบคำถาม</h2>
+          <span class="pill" id="progressPill">0 / 32</span>
+        </div>
+        <p class="hint">ให้คะแนนตามความเป็นจริงของคุณในชีวิตการทำงาน</p>
+        <div id="questions"></div>
+        <div class="sticky-actions row" style="gap:8px;flex-wrap:wrap">
+          <button onclick="toResults()">ดูผลลัพธ์</button>
+          <button class="secondary" onclick="resetAll()">เริ่มใหม่</button>
+        </div>
+      </section>
+
+      <section class="card hide" id="section-results">
+        <div class="row" style="justify-content:space-between;align-items:baseline">
+          <h2>ผลลัพธ์รวม</h2>
+          <div class="legend">
+            <span class="tag"><span class="dot D"></span> D = Dominance (แดง)</span>
+            <span class="tag"><span class="dot I"></span> I = Influence (เหลือง)</span>
+            <span class="tag"><span class="dot S"></span> S = Steadiness (เขียว)</span>
+            <span class="tag"><span class="dot C"></span> C = Conscientiousness (น้ำเงิน)</span>
+          </div>
+        </div>
+        <p class="muted" id="nameLine"></p>
+
+        <div id="bars" style="display:grid;gap:10px">
+          <div>
+            <div class="row" style="justify-content:space-between"><b class="D">D — มุ่งผลลัพธ์/ตัดสินใจ</b><span id="scoreD">0%</span></div>
+            <div class="bar D"><span id="barD"></span></div>
+          </div>
+          <div>
+            <div class="row" style="justify-content:space-between"><b class="I">I — สื่อสาร/สร้างแรงบันดาลใจ</b><span id="scoreI">0%</span></div>
+            <div class="bar I"><span id="barI"></span></div>
+          </div>
+          <div>
+            <div class="row" style="justify-content:space-between"><b class="S">S — ใจเย็น/สนับสนุน</b><span id="scoreS">0%</span></div>
+            <div class="bar S"><span id="barS"></span></div>
+          </div>
+          <div>
+            <div class="row" style="justify-content:space-between"><b class="C">C — พิถีพิถัน/เป็นระบบ</b><span id="scoreC">0%</span></div>
+            <div class="bar C"><span id="barC"></span></div>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+        <div id="primarySummary" class="card" style="border:1px dashed var(--border)">
+          <h3 style="margin:6px 0">สรุปภาพรวม</h3>
+          <p id="primaryText"></p>
+        </div>
+
+        <div class="result-cards" id="typeCards">
+          <!-- Filled by JS -->
+        </div>
+
+        <div class="hr"></div>
+        <h3 style="margin:0 0 6px">คำแนะนำการทำงานร่วมกับสไตล์อื่น</h3>
+        <div id="pairingAdvice"></div>
+
+        <div class="sticky-actions row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button onclick="window.print()">พิมพ์/บันทึกเป็น PDF</button>
+          <button class="secondary" onclick="saveResult()">บันทึกผล (.json)</button>
+          <button class="secondary" onclick="resetAll()">ทำแบบทดสอบใหม่</button>
+        </div>
+      </section>
+    </div>
+
+    <p class="footer">© 2025 Simple DISC (TH). สีมาตรฐาน: D=แดง, I=เหลือง, S=เขียว, C=น้ำเงิน • ใช้เพื่อการสะท้อนตนเอง ไม่ใช่การวินิจฉัยทางจิตวิทยา</p>
+  </main>
+
+<script>
+// ---- คำถาม (32 ข้อ: D/I/S/C อย่างละ 8) ----
+const ITEMS = [
+  // D
+  {t:'ตัดสินใจรวดเร็วแม้ข้อมูลยังไม่ครบถ้วน', type:'D'},
+  {t:'ชอบตั้งเป้าหมายที่ท้าทายและไล่ล่าผลลัพธ์', type:'D'},
+  {t:'มั่นใจ กล้าแสดงความเห็นแม้ต่างจากคนส่วนใหญ่', type:'D'},
+  {t:'ชอบควบคุมทิศทางงานและรับผิดชอบตัดสินใจ', type:'D'},
+  {t:'แข่งขันสูง ชอบเอาชนะ', type:'D'},
+  {t:'ไม่ชอบเสียเวลาไปกับรายละเอียดเล็กน้อย', type:'D'},
+  {t:'พูดตรงและคาดหวังความเร็ว', type:'D'},
+  {t:'พร้อมเผชิญความเสี่ยงเพื่อนวัตกรรม/ผลลัพธ์', type:'D'},
+
+  // I
+  {t:'เข้าสังคมได้ง่ายและสนุกกับการคุยกับผู้คน', type:'I'},
+  {t:'มองโลกในแง่ดีและสร้างแรงบันดาลใจให้ทีม', type:'I'},
+  {t:'ชอบเล่าเรื่อง/พรีเซนต์เพื่อโน้มน้าวใจ', type:'I'},
+  {t:'เปิดเผย แสดงออก และชอบการยอมรับ', type:'I'},
+  {t:'ชอบกิจกรรมที่ได้พบปะ สานสัมพันธ์', type:'I'},
+  {t:'ทำงานเก่งเมื่อได้ร่วมมือกับผู้อื่น', type:'I'},
+  {t:'ปรับตัวเก่ง ชอบไอเดียใหม่ ๆ', type:'I'},
+  {t:'มีพลังเชิงบวกและชอบกระตุ้นบรรยากาศทีม', type:'I'},
+
+  // S
+  {t:'ใจเย็น อดทน และรับฟังความคิดเห็น', type:'S'},
+  {t:'ให้ความสำคัญกับความสัมพันธ์และความกลมเกลียว', type:'S'},
+  {t:'ทำงานคงเส้นคงวา เชื่อถือได้', type:'S'},
+  {t:'ชอบช่วยเหลือ สนับสนุนผู้อื่น', type:'S'},
+  {t:'ไม่ชอบความขัดแย้งและพยายามประนีประนอม', type:'S'},
+  {t:'เปลี่ยนแปลงช้าแต่มั่นคงเมื่อปรับตัวแล้ว', type:'S'},
+  {t:'ชอบสิ่งที่คาดการณ์ได้และขั้นตอนที่ชัดเจน', type:'S'},
+  {t:'เรียบง่าย ถ่อมตัว และไว้วางใจได้', type:'S'},
+
+  // C
+  {t:'พิถีพิถัน ใส่ใจรายละเอียดและคุณภาพงาน', type:'C'},
+  {t:'ตัดสินใจจากข้อมูล ข้อเท็จจริง และหลักฐาน', type:'C'},
+  {t:'ทำงานเป็นระบบ มีขั้นตอนและมาตรฐาน', type:'C'},
+  {t:'ระมัดระวังความผิดพลาดและตรวจสอบซ้ำ', type:'C'},
+  {t:'ชอบทำงานอย่างเงียบ ๆ มีสมาธิ', type:'C'},
+  {t:'ต้องการกฎ กรอบ หรือนโยบายที่ชัดเจน', type:'C'},
+  {t:'วิเคราะห์ปัญหาอย่างเป็นเหตุเป็นผล', type:'C'},
+  {t:'ชอบวางแผนล่วงหน้าและควบคุมคุณภาพ', type:'C'},
+];
+
+const DESCRIPTIONS = {
+  D:{
+    name:'Dominance',
+    color:'var(--D)',
+    brief:'มุ่งผลลัพธ์ ตัดสินใจเร็ว กล้าเผชิญความท้าทาย',
+    strengths:[
+      'ตัดสินใจเด็ดขาด มุ่งเป้า ช่วยให้งานเดินหน้าเร็ว',
+      'ผลักดันทีมให้ไปถึงเป้าหมายที่ท้าทาย',
+      'รับผิดชอบ กล้ารับความเสี่ยงอย่างมีเหตุผล'
+    ],
+    growth:[
+      'ฟังผู้อื่นให้รอบด้าน ลดความตรงจนเกินไป',
+      'ให้เวลาทีมในรายละเอียด/คุณภาพงาน',
+      'แยกแยะงานที่ต้องเร็ว vs งานที่ต้องละเอียด'
+    ]
+  },
+  I:{
+    name:'Influence',
+    color:'var(--I)',
+    brief:'สื่อสารดี สร้างแรงบันดาลใจ และสร้างเครือข่าย',
+    strengths:[
+      'สร้างพลังบวก ทำให้ทีมมีแรงจูงใจ',
+      'เก่งการโน้มน้าว สร้างความร่วมมือ',
+      'เปิดรับไอเดียใหม่ และกล้าลอง'
+    ],
+    growth:[
+      'จัดการเวลา/โฟกัส ลดการกระจายตัว',
+      'ติดตามงานให้ครบถ้วน ไม่ตกหล่นรายละเอียด',
+      'รับฟังเชิงลึกและบันทึกข้อสรุปให้ชัดเจน'
+    ]
+  },
+  S:{
+    name:'Steadiness',
+    color:'var(--S)',
+    brief:'ใจเย็น คงเส้นคงวา เชื่อถือได้ และสนับสนุนทีม',
+    strengths:[
+      'สร้างบรรยากาศปลอดภัยและไว้ใจกัน',
+      'ทำงานสม่ำเสมอ รับผิดชอบระยะยาว',
+      'เป็นผู้ฟังที่ดีและช่วยลดความขัดแย้ง'
+    ],
+    growth:[
+      'ฝึกตัดสินใจให้เร็วขึ้นในเรื่องเร่งด่วน',
+      'สื่อสารความต้องการของตนเองให้ชัด',
+      'ทดลองปรับตัวต่อการเปลี่ยนแปลงทีละขั้น'
+    ]
+  },
+  C:{
+    name:'Conscientiousness',
+    color:'var(--C)',
+    brief:'พิถีพิถัน เป็นระบบ เน้นคุณภาพและข้อเท็จจริง',
+    strengths:[
+      'คุณภาพสูง ลดความผิดพลาดด้วยการตรวจสอบ',
+      'วิเคราะห์ข้อมูลรอบคอบ จัดการความเสี่ยง',
+      'วางระบบงานชัดเจน ทำซ้ำได้'
+    ],
+    growth:[
+      'หลีกเลี่ยงการละเอียดเกินจำเป็นในงานต้องเร็ว',
+      'สื่อสารให้กระชับและเข้าใจง่าย',
+      'เปิดพื้นที่ให้ทดลองและยืดหยุ่นมากขึ้น'
+    ]
+  }
+};
+
+const PAIRING = {
+  D:{
+    withI:['แลกเป้าหมายชัดๆ แล้วให้พื้นที่การทดลองของ I','ใช้พลังสื่อสารของ I ช่วยขับเคลื่อนเป้าหมาย'],
+    withS:['ให้เวลา S เตรียมตัวและรับฟังข้อกังวล','กำหนดขั้นตอนชัด แต่เปิดให้ S เสนอปรับปรุง'],
+    withC:['อธิบายเหตุผลและเกณฑ์วัดผลให้ C','เคารพข้อเท็จจริง/มาตรฐาน และคุยเรื่องความเสี่ยงร่วมกัน']
+  },
+  I:{
+    withD:['ขอสCOPE/เป้าหมายที่ชัดจาก D เพื่อลดหลงทิศ','รายงานความคืบหน้าแบบสั้น กระชับ'],
+    withS:['ชวน S มีส่วนร่วมและให้เวลาคิด','ช่วยกันแบ่งบทบาท: I นำเสนอ / S ติดตามรายละเอียด'],
+    withC:['เตรียมข้อมูล/หลักฐานให้ C ไว้ก่อน','สรุปเป็นข้อๆ ลดความกำกวม']
+  },
+  S:{
+    withD:['บอกทรัพยากร/ข้อจำกัดให้ D ชัดเจน','ขอเวลาเตรียมตัว และเสนอความเสี่ยงที่เห็น'],
+    withI:['ให้ I นำสื่อสาร ส่วน S ช่วยจัดระบบติดตาม','ยืนยันข้อตกลงเป็นลายลักษณ์อักษร'],
+    withC:['ทำเช็กลิสต์ร่วมกันและกำหนดมาตรฐาน','แบ่งงาน: S ประสาน / C ตรวจคุณภาพ']
+  },
+  C:{
+    withD:['ขอเป้าหมายและเส้นตายที่ชัด พร้อมอิสระทางวิธี','เสนอข้อมูลความเสี่ยง/ผลกระทบเพื่อการตัดสินใจ'],
+    withI:['ขอกรอบและข้อมูลที่จำเป็นจาก I','ให้ I ช่วยสื่อสารผลลัพธ์ ส่วน C ดูคุณภาพ'],
+    withS:['วางกระบวนการร่วมกับ S และกำหนด SLA','ใช้ความนิ่งของ S ช่วยประคองการเปลี่ยนแปลง']
+  }
+};
+
+// ---- สร้าง UI คำถาม ----
+function buildQuestions(){
+  const qWrap = document.getElementById('questions');
+  qWrap.innerHTML = '';
+  ITEMS.forEach((item, idx)=>{
+    const q = document.createElement('div');
+    q.className = 'q';
+    q.innerHTML = `
+      <div class="q-title">${idx+1}. ${item.t}</div>
+      <div class="likert" role="group" aria-label="likert">
+        ${[1,2,3,4,5].map(v=>`
+          <input type="radio" id="q${idx}_${v}" name="q${idx}" value="${v}" onchange="updateProgress()">
+          <label class="btn" for="q${idx}_${v}">${v}</label>
+        `).join('')}
+        <span class="hint">1 = ไม่จริงเลย · 5 = จริงมาก</span>
+      </div>
+    `;
+    qWrap.appendChild(q);
+  });
+  updateProgress();
+}
+
+function startTest(){
+  document.getElementById('section-intro').classList.add('hide');
+  document.getElementById('section-quiz').classList.remove('hide');
+  buildQuestions();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function updateProgress(){
+  const total = ITEMS.length;
+  let answered = 0;
+  for(let i=0;i<total;i++){
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    if(sel) answered++;
+  }
+  document.getElementById('progressPill').textContent = `${answered} / ${total}`;
+}
+
+function toResults(){
+  const total = ITEMS.length;
+  const scores = {D:0,I:0,S:0,C:0};
+  const counts = {D:0,I:0,S:0,C:0};
+  for(let i=0;i<total;i++){
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    if(!sel){ alert('กรุณาตอบทุกข้อก่อนดูผลลัพธ์'); return; }
+    const v = Number(sel.value);
+    const t = ITEMS[i].type;
+    scores[t] += v;
+    counts[t] += 1;
+  }
+  // ทำเปอร์เซ็นต์จากคะแนนเฉลี่ย (1-5) แปลงเป็น 0-100
+  const pct = {};
+  Object.keys(scores).forEach(k=>{
+    const avg = scores[k]/counts[k]; // 1..5
+    pct[k] = Math.round(((avg-1)/4)*100);
+  });
+
+  showResults(pct, scores);
+}
+
+function showResults(pct, raw){
+  document.getElementById('section-quiz').classList.add('hide');
+  document.getElementById('section-results').classList.remove('hide');
+
+  document.getElementById('nameLine').textContent = (document.getElementById('fullName').value||'ไม่ระบุชื่อ');
+
+  // แถบคะแนน
+  const setBar = (k)=>{
+    document.getElementById('score'+k).textContent = pct[k]+'%';
+    document.getElementById('bar'+k).style.width = pct[k]+'%';
+  };
+  ['D','I','S','C'].forEach(setBar);
+
+  // หาอันดับ
+  const arr = Object.entries(pct).sort((a,b)=>b[1]-a[1]);
+  const top1 = arr[0][0], top2 = arr[1][0];
+  const primary = DESCRIPTIONS[top1];
+
+  document.getElementById('primaryText').innerHTML = `สไตล์เด่นของคุณคือ <b style="color:${primary.color}">${top1} – ${primary.name}</b> (${arr[0][1]}%) รองลงมาคือ <b>${top2}</b> (${arr[1][1]}%).<br>${primary.brief}`;
+
+  // การ์ดสรุปแต่ละประเภท (จุดแข็ง/สิ่งที่ควรพัฒนา)
+  const typeCards = document.getElementById('typeCards');
+  typeCards.innerHTML = '';
+  ['D','I','S','C'].forEach(k=>{
+    const d = DESCRIPTIONS[k];
+    const card = document.createElement('div');
+    card.className = `card type-card ${k}`;
+    card.innerHTML = `
+      <div class="row" style="justify-content:space-between;align-items:baseline">
+        <h3 style="margin:0"><span class="${k}" style="color:${d.color}">${k} — ${d.name}</span></h3>
+        <span class="pill">${pct[k]}%</span>
+      </div>
+      <p class="muted" style="margin:6px 0">${d.brief}</p>
+      <div class="row" style="gap:10px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <b>จุดแข็ง</b>
+          <ul>${d.strengths.map(s=>`<li>${s}</li>`).join('')}</ul>
+        </div>
+        <div style="flex:1;min-width:240px">
+          <b>สิ่งที่ควรพัฒนา</b>
+          <ul>${d.growth.map(s=>`<li>${s}</li>`).join('')}</ul>
+        </div>
+      </div>
+    `;
+    typeCards.appendChild(card);
+  });
+
+  // คำแนะนำการทำงานร่วมกับสไตล์อื่น (อิงจาก Top1)
+  const pair = PAIRING[top1];
+  const pairs = [
+    ['D','I'],['D','S'],['D','C'],
+    ['I','D'],['I','S'],['I','C'],
+    ['S','D'],['S','I'],['S','C'],
+    ['C','D'],['C','I'],['C','S']
+  ].filter(x=>x[0]===top1);
+  const pWrap = document.getElementById('pairingAdvice');
+  pWrap.innerHTML = '';
+  pairs.forEach(([a,b])=>{
+    const list = (PAIRING[a]['with'+b]||[]);
+    const box = document.createElement('div');
+    box.className = 'card';
+    box.innerHTML = `
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <b><span class="${a}">${a}</span> × <span class="${b}">${b}</span></b>
+        <span class="pill">แนวร่วมมือ</span>
+      </div>
+      <ul style="margin:6px 0">${list.map(s=>`<li>${s}</li>`).join('')}</ul>
+    `;
+    pWrap.appendChild(box);
+  });
+
+  // เก็บไว้ใน window สำหรับบันทึก
+  window.__discResult = {
+    name: document.getElementById('fullName').value||'ไม่ระบุชื่อ',
+    percent:pct, raw, rank:arr.map(x=>x[0]).join('>'), time:new Date().toISOString()
+  };
+}
+
+function saveResult(){
+  if(!window.__discResult){ alert('ยังไม่มีผลลัพธ์สำหรับบันทึก'); return; }
+  const data = JSON.stringify(window.__discResult, null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `DISC_Result_${(window.__discResult.name||'user').replace(/\s+/g,'_')}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function loadSaved(){
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = 'application/json';
+  inp.onchange = (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      try{
+        const obj = JSON.parse(reader.result);
+        if(obj.name){ document.getElementById('fullName').value = obj.name; }
+        // แสดงผลทันทีถ้ามีเปอร์เซ็นต์
+        if(obj.percent){
+          document.getElementById('section-intro').classList.add('hide');
+          document.getElementById('section-results').classList.remove('hide');
+          const pct = obj.percent;
+          const raw = obj.raw || {D:0,I:0,S:0,C:0};
+          showResults(pct, raw);
+        }
+      }catch(err){ alert('ไฟล์ไม่ถูกต้อง'); }
+    };
+    reader.readAsText(file);
+  };
+  inp.click();
+}
+
+function resetAll(){
+  document.getElementById('section-results').classList.add('hide');
+  document.getElementById('section-quiz').classList.add('hide');
+  document.getElementById('section-intro').classList.remove('hide');
+  document.getElementById('questions').innerHTML = '';
+  document.getElementById('progressPill').textContent = '0 / 32';
+  window.__discResult = null;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
