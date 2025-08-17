@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Creful Interior — DISC Assessment (Branded MVP)</title>
+  <meta name="color-scheme" content="dark light"/>
+  <style>
+    :root {
+      --bg: #0e1116;
+      --card: #141923;
+      --border: #283044;
+      --text: #E9EEF6;
+      --muted: #9FB2C8;
+      --primary: #4FD1C5;
+      --primary-2: #7DD3FC;
+      --accent: #FDE68A;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+    a { color: var(--primary-2); }
+    .container { max-width: 980px; margin: 24px auto 80px; padding: 0 16px; }
+    .brand { display:flex; align-items:center; gap:12px; padding: 16px 0; }
+    .brand .logo { width: 36px; height: 36px; border-radius: 9px; background: linear-gradient(135deg, var(--primary), var(--primary-2)); display:grid; place-items:center; color:#0b1020; font-weight:900; }
+    .brand .name { font-weight: 800; letter-spacing: .2px; }
+    .brand .tagline { color: var(--muted); font-size: 13px; }
+    header.card { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap: wrap; }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.0)); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .hero p { margin: 0 0 6px; color: var(--muted); }
+    .badge { font-size: 12px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; }
+    button { background: var(--primary); color: #041016; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    button.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    button.ghost { background: transparent; color: var(--muted); }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .hidden { display:none !important; }
+    .progress { position: sticky; top: 0; backdrop-filter: blur(8px); background: rgba(8,12,18,.6); border-bottom: 1px solid var(--border); z-index: 5; }
+    .progress-inner { max-width: 980px; margin: 0 auto; padding: 8px 16px; }
+    .bar-wrap { height: 8px; background: #0b1220; border:1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--primary-2)); transition: width .25s ease; }
+    .grid { display: grid; gap: 14px; }
+    .question { background: var(--card); border:1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .q-header { display:flex; align-items:center; gap: 10px; margin-bottom: 6px; }
+    .q-number { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:8px; background:#0b0e1a; color: var(--muted); font-weight:700; }
+    .q-text { font-weight: 600; }
+    .scale { display:grid; gap:8px; }
+    .scale label { display:inline-flex; align-items:center; gap:8px; padding:6px 8px; border:1px solid var(--border); border-radius: 8px; cursor: pointer; user-select:none; }
+    .scale input[type="radio"] { accent-color: var(--primary); }
+    .scale-hint { display:flex; justify-content:space-between; color: var(--muted); font-size: 12px; padding:0 2px; }
+    .footer-actions { display:flex; gap: 10px; justify-content: space-between; align-items:center; margin-top: 14px; }
+    .pill { font-size: 12px; color: var(--muted); }
+    .results { display:grid; gap: 14px; }
+    .scores { display:grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+    .score { background: var(--card); border:1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .score h3 { margin:0 0 6px; font-size: 16px; }
+    .meter { height: 8px; border:1px solid var(--border); background:#0b0e1a; border-radius: 999px; overflow: hidden; }
+    .meter > div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary-2), var(--primary)); }
+    .desc { color: var(--muted); font-size: 14px; }
+    .tips { display:grid; gap:8px; }
+    .tip { border-left: 3px solid var(--primary); padding-left: 10px; color: var(--text); }
+    .print-hint { color: var(--muted); font-size: 12px; }
+    .info-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { display:grid; gap:6px; }
+    .field input { background:#0b1220; border:1px solid var(--border); color: var(--text); border-radius: 10px; padding: 10px; }
+    @media (max-width: 760px) {
+      .scores { grid-template-columns: 1fr 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+    footer { margin-top: 24px; color: var(--muted); font-size: 13px; text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand">
+      <div class="logo">C</div>
+      <div>
+        <div class="name">Creful Interior</div>
+        <div class="tagline">People insights that power better projects.</div>
+      </div>
+    </div>
+
+    <header class="card hero">
+      <div>
+        <h1>DISC Assessment — Team & Manager Edition</h1>
+        <div class="badge">Branded MVP • 24 questions • ~5 min</div>
+      </div>
+      <div class="actions">
+        <button id="startBtn">Start</button>
+        <button id="howItWorks" class="secondary">How scoring works</button>
+        <button id="printIntro" class="ghost">Print / Save as PDF</button>
+      </div>
+    </header>
+
+    <div id="intro" class="card">
+      <p>Use this quick DISC check-in to understand behavioral preferences across <strong>D</strong>ominance, <strong>I</strong>nfluence, <strong>S</strong>teadiness, and <strong>C</strong>onscientiousness.</p>
+      <p class="desc">Purpose: team development, resource planning, and project communication. This is not a clinical tool.</p>
+      <h3>Respondent info</h3>
+      <div class="info-grid">
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input id="fullName" placeholder="e.g., Nithiwit Watthanawonganan" />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" placeholder="name@creful.co.th" />
+        </div>
+        <div class="field">
+          <label for="dept">Department / Team</label>
+          <input id="dept" placeholder="e.g., Project Management" />
+        </div>
+        <div class="field">
+          <label for="project">Project (optional)</label>
+          <input id="project" placeholder="e.g., BMW One Bangkok — 17F" />
+        </div>
+      </div>
+    </div>
+
+    <div id="how" class="card hidden">
+      <h2>How scoring works</h2>
+      <p class="desc">Each statement is rated 1–5. We sum and normalize per trait. The highest one(s) indicate your dominant style.</p>
+      <ul>
+        <li>6 items per trait → raw score range 6–30</li>
+        <li>We convert to % by raw/30 × 100</li>
+        <li>Ties produce a blended style (e.g., D/I)</li>
+      </ul>
+      <div class="actions">
+        <button id="closeHow" class="secondary">Close</button>
+      </div>
+    </div>
+
+    <div id="progress" class="progress hidden">
+      <div class="progress-inner">
+        <div class="bar-wrap"><div id="bar" class="bar"></div></div>
+      </div>
+    </div>
+
+    <form id="form" class="grid hidden">
+      
+      <div class="question" data-trait="D" data-index="1">
+        <div class="q-header">
+          <span class="q-number">01</span>
+          <span class="q-text">I tackle problems head-on.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q1" value="1" required>1</label>
+          <label><input type="radio" name="q1" value="2">2</label>
+          <label><input type="radio" name="q1" value="3">3</label>
+          <label><input type="radio" name="q1" value="4">4</label>
+          <label><input type="radio" name="q1" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="D" data-index="2">
+        <div class="q-header">
+          <span class="q-number">02</span>
+          <span class="q-text">I make quick decisions under pressure.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q2" value="1" required>1</label>
+          <label><input type="radio" name="q2" value="2">2</label>
+          <label><input type="radio" name="q2" value="3">3</label>
+          <label><input type="radio" name="q2" value="4">4</label>
+          <label><input type="radio" name="q2" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="D" data-index="3">
+        <div class="q-header">
+          <span class="q-number">03</span>
+          <span class="q-text">I enjoy taking the lead on projects.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q3" value="1" required>1</label>
+          <label><input type="radio" name="q3" value="2">2</label>
+          <label><input type="radio" name="q3" value="3">3</label>
+          <label><input type="radio" name="q3" value="4">4</label>
+          <label><input type="radio" name="q3" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="D" data-index="4">
+        <div class="q-header">
+          <span class="q-number">04</span>
+          <span class="q-text">I push for results even when it’s difficult.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q4" value="1" required>1</label>
+          <label><input type="radio" name="q4" value="2">2</label>
+          <label><input type="radio" name="q4" value="3">3</label>
+          <label><input type="radio" name="q4" value="4">4</label>
+          <label><input type="radio" name="q4" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="D" data-index="5">
+        <div class="q-header">
+          <span class="q-number">05</span>
+          <span class="q-text">I challenge the status quo when needed.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q5" value="1" required>1</label>
+          <label><input type="radio" name="q5" value="2">2</label>
+          <label><input type="radio" name="q5" value="3">3</label>
+          <label><input type="radio" name="q5" value="4">4</label>
+          <label><input type="radio" name="q5" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="D" data-index="6">
+        <div class="q-header">
+          <span class="q-number">06</span>
+          <span class="q-text">I am comfortable with risk to achieve goals.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q6" value="1" required>1</label>
+          <label><input type="radio" name="q6" value="2">2</label>
+          <label><input type="radio" name="q6" value="3">3</label>
+          <label><input type="radio" name="q6" value="4">4</label>
+          <label><input type="radio" name="q6" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="I" data-index="7">
+        <div class="q-header">
+          <span class="q-number">07</span>
+          <span class="q-text">I energize people around me.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q7" value="1" required>1</label>
+          <label><input type="radio" name="q7" value="2">2</label>
+          <label><input type="radio" name="q7" value="3">3</label>
+          <label><input type="radio" name="q7" value="4">4</label>
+          <label><input type="radio" name="q7" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="I" data-index="8">
+        <div class="q-header">
+          <span class="q-number">08</span>
+          <span class="q-text">I build relationships easily.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q8" value="1" required>1</label>
+          <label><input type="radio" name="q8" value="2">2</label>
+          <label><input type="radio" name="q8" value="3">3</label>
+          <label><input type="radio" name="q8" value="4">4</label>
+          <label><input type="radio" name="q8" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="I" data-index="9">
+        <div class="q-header">
+          <span class="q-number">09</span>
+          <span class="q-text">I am persuasive in discussions.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q9" value="1" required>1</label>
+          <label><input type="radio" name="q9" value="2">2</label>
+          <label><input type="radio" name="q9" value="3">3</label>
+          <label><input type="radio" name="q9" value="4">4</label>
+          <label><input type="radio" name="q9" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="I" data-index="10">
+        <div class="q-header">
+          <span class="q-number">10</span>
+          <span class="q-text">I enjoy brainstorming with others.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q10" value="1" required>1</label>
+          <label><input type="radio" name="q10" value="2">2</label>
+          <label><input type="radio" name="q10" value="3">3</label>
+          <label><input type="radio" name="q10" value="4">4</label>
+          <label><input type="radio" name="q10" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="I" data-index="11">
+        <div class="q-header">
+          <span class="q-number">11</span>
+          <span class="q-text">I’m optimistic and keep morale high.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q11" value="1" required>1</label>
+          <label><input type="radio" name="q11" value="2">2</label>
+          <label><input type="radio" name="q11" value="3">3</label>
+          <label><input type="radio" name="q11" value="4">4</label>
+          <label><input type="radio" name="q11" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="I" data-index="12">
+        <div class="q-header">
+          <span class="q-number">12</span>
+          <span class="q-text">I communicate ideas enthusiastically.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q12" value="1" required>1</label>
+          <label><input type="radio" name="q12" value="2">2</label>
+          <label><input type="radio" name="q12" value="3">3</label>
+          <label><input type="radio" name="q12" value="4">4</label>
+          <label><input type="radio" name="q12" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="S" data-index="13">
+        <div class="q-header">
+          <span class="q-number">13</span>
+          <span class="q-text">I stay calm and patient under stress.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q13" value="1" required>1</label>
+          <label><input type="radio" name="q13" value="2">2</label>
+          <label><input type="radio" name="q13" value="3">3</label>
+          <label><input type="radio" name="q13" value="4">4</label>
+          <label><input type="radio" name="q13" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="S" data-index="14">
+        <div class="q-header">
+          <span class="q-number">14</span>
+          <span class="q-text">I am supportive and dependable in a team.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q14" value="1" required>1</label>
+          <label><input type="radio" name="q14" value="2">2</label>
+          <label><input type="radio" name="q14" value="3">3</label>
+          <label><input type="radio" name="q14" value="4">4</label>
+          <label><input type="radio" name="q14" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="S" data-index="15">
+        <div class="q-header">
+          <span class="q-number">15</span>
+          <span class="q-text">I prefer stable routines and consistency.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q15" value="1" required>1</label>
+          <label><input type="radio" name="q15" value="2">2</label>
+          <label><input type="radio" name="q15" value="3">3</label>
+          <label><input type="radio" name="q15" value="4">4</label>
+          <label><input type="radio" name="q15" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="S" data-index="16">
+        <div class="q-header">
+          <span class="q-number">16</span>
+          <span class="q-text">I listen carefully to others’ needs.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q16" value="1" required>1</label>
+          <label><input type="radio" name="q16" value="2">2</label>
+          <label><input type="radio" name="q16" value="3">3</label>
+          <label><input type="radio" name="q16" value="4">4</label>
+          <label><input type="radio" name="q16" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="S" data-index="17">
+        <div class="q-header">
+          <span class="q-number">17</span>
+          <span class="q-text">I follow through reliably on commitments.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q17" value="1" required>1</label>
+          <label><input type="radio" name="q17" value="2">2</label>
+          <label><input type="radio" name="q17" value="3">3</label>
+          <label><input type="radio" name="q17" value="4">4</label>
+          <label><input type="radio" name="q17" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="S" data-index="18">
+        <div class="q-header">
+          <span class="q-number">18</span>
+          <span class="q-text">I value harmony and cooperation.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q18" value="1" required>1</label>
+          <label><input type="radio" name="q18" value="2">2</label>
+          <label><input type="radio" name="q18" value="3">3</label>
+          <label><input type="radio" name="q18" value="4">4</label>
+          <label><input type="radio" name="q18" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="C" data-index="19">
+        <div class="q-header">
+          <span class="q-number">19</span>
+          <span class="q-text">I focus on accuracy and detail.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q19" value="1" required>1</label>
+          <label><input type="radio" name="q19" value="2">2</label>
+          <label><input type="radio" name="q19" value="3">3</label>
+          <label><input type="radio" name="q19" value="4">4</label>
+          <label><input type="radio" name="q19" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="C" data-index="20">
+        <div class="q-header">
+          <span class="q-number">20</span>
+          <span class="q-text">I follow standards and procedures closely.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q20" value="1" required>1</label>
+          <label><input type="radio" name="q20" value="2">2</label>
+          <label><input type="radio" name="q20" value="3">3</label>
+          <label><input type="radio" name="q20" value="4">4</label>
+          <label><input type="radio" name="q20" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="C" data-index="21">
+        <div class="q-header">
+          <span class="q-number">21</span>
+          <span class="q-text">I analyze options before acting.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q21" value="1" required>1</label>
+          <label><input type="radio" name="q21" value="2">2</label>
+          <label><input type="radio" name="q21" value="3">3</label>
+          <label><input type="radio" name="q21" value="4">4</label>
+          <label><input type="radio" name="q21" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="C" data-index="22">
+        <div class="q-header">
+          <span class="q-number">22</span>
+          <span class="q-text">I carefully plan and document my work.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q22" value="1" required>1</label>
+          <label><input type="radio" name="q22" value="2">2</label>
+          <label><input type="radio" name="q22" value="3">3</label>
+          <label><input type="radio" name="q22" value="4">4</label>
+          <label><input type="radio" name="q22" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="C" data-index="23">
+        <div class="q-header">
+          <span class="q-number">23</span>
+          <span class="q-text">I notice inconsistencies others miss.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q23" value="1" required>1</label>
+          <label><input type="radio" name="q23" value="2">2</label>
+          <label><input type="radio" name="q23" value="3">3</label>
+          <label><input type="radio" name="q23" value="4">4</label>
+          <label><input type="radio" name="q23" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="question" data-trait="C" data-index="24">
+        <div class="q-header">
+          <span class="q-number">24</span>
+          <span class="q-text">I hold myself to high quality standards.</span>
+        </div>
+        <div class="scale">
+          <label><input type="radio" name="q24" value="1" required>1</label>
+          <label><input type="radio" name="q24" value="2">2</label>
+          <label><input type="radio" name="q24" value="3">3</label>
+          <label><input type="radio" name="q24" value="4">4</label>
+          <label><input type="radio" name="q24" value="5">5</label>
+          <div class="scale-hint"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+        </div>
+      </div>
+    
+      <div class="footer-actions">
+        <span class="pill"><span id="answeredCount">0</span>/24 answered</span>
+        <div class="actions">
+          <button type="button" id="saveAndExit" class="secondary">Save draft</button>
+          <button type="submit" id="submitBtn">See results</button>
+        </div>
+      </div>
+    </form>
+
+    <div id="results" class="results hidden">
+      <div class="card">
+        <h2>Your DISC profile</h2>
+        <div id="who" class="desc"></div>
+        <div id="dominantLabel" class="desc"></div>
+        <div class="scores" id="scoreCards"></div>
+        <div class="actions">
+          <button id="exportCsv" class="secondary">Download CSV</button>
+          <button id="retake" class="secondary">Retake</button>
+          <button id="printBtn">Print / Save as PDF</button>
+        </div>
+        <p class="print-hint">Privacy: responses are stored only in your browser unless you download the CSV.</p>
+      </div>
+      <div class="card">
+        <h3>Manager Tips (based on your top traits)</h3>
+        <div class="tips" id="tips"></div>
+      </div>
+    </div>
+
+    <footer>© Creful Interior — Internal Tool (MVP). For training & development use only.</footer>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"text": "I tackle problems head-on.", "trait": "D"}, {"text": "I make quick decisions under pressure.", "trait": "D"}, {"text": "I enjoy taking the lead on projects.", "trait": "D"}, {"text": "I push for results even when it\u2019s difficult.", "trait": "D"}, {"text": "I challenge the status quo when needed.", "trait": "D"}, {"text": "I am comfortable with risk to achieve goals.", "trait": "D"}, {"text": "I energize people around me.", "trait": "I"}, {"text": "I build relationships easily.", "trait": "I"}, {"text": "I am persuasive in discussions.", "trait": "I"}, {"text": "I enjoy brainstorming with others.", "trait": "I"}, {"text": "I\u2019m optimistic and keep morale high.", "trait": "I"}, {"text": "I communicate ideas enthusiastically.", "trait": "I"}, {"text": "I stay calm and patient under stress.", "trait": "S"}, {"text": "I am supportive and dependable in a team.", "trait": "S"}, {"text": "I prefer stable routines and consistency.", "trait": "S"}, {"text": "I listen carefully to others\u2019 needs.", "trait": "S"}, {"text": "I follow through reliably on commitments.", "trait": "S"}, {"text": "I value harmony and cooperation.", "trait": "S"}, {"text": "I focus on accuracy and detail.", "trait": "C"}, {"text": "I follow standards and procedures closely.", "trait": "C"}, {"text": "I analyze options before acting.", "trait": "C"}, {"text": "I carefully plan and document my work.", "trait": "C"}, {"text": "I notice inconsistencies others miss.", "trait": "C"}, {"text": "I hold myself to high quality standards.", "trait": "C"}];
+
+    const intro = document.getElementById('intro');
+    const form = document.getElementById('form');
+    const progress = document.getElementById('progress');
+    const bar = document.getElementById('bar');
+    const answeredCount = document.getElementById('answeredCount');
+    const results = document.getElementById('results');
+    const scoreCards = document.getElementById('scoreCards');
+    const dominantLabel = document.getElementById('dominantLabel');
+    const tips = document.getElementById('tips');
+    const who = document.getElementById('who');
+
+    const fullName = document.getElementById('fullName');
+    const email = document.getElementById('email');
+    const dept = document.getElementById('dept');
+    const project = document.getElementById('project');
+
+    const startBtn = document.getElementById('startBtn');
+    const howBtn = document.getElementById('howItWorks');
+    const closeHow = document.getElementById('closeHow');
+    const printIntro = document.getElementById('printIntro');
+    const saveAndExit = document.getElementById('saveAndExit');
+    const submitBtn = document.getElementById('submitBtn');
+    const retake = document.getElementById('retake');
+    const printBtn = document.getElementById('printBtn');
+    const exportCsv = document.getElementById('exportCsv');
+
+    function show(el) { el.classList.remove('hidden'); }
+    function hide(el) { el.classList.add('hidden'); }
+
+    function calcProgress() {
+      const total = 24;
+      let answered = 0;
+      for (let i = 1; i <= total; i++) {
+        const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+        if (chosen) answered++;
+      }
+      answeredCount.textContent = answered;
+      const pct = (answered / total) * 100;
+      bar.style.width = pct + '%';
+    }
+
+    function collectScores() {
+      const raw = { D: 0, I: 0, S: 0, C: 0 };
+      for (let i = 1; i <= 24; i++) {
+        const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+        const qEl = document.querySelector(`.question[data-index="${i}"]`);
+        if (!chosen || !qEl) continue;
+        const trait = qEl.getAttribute('data-trait');
+        raw[trait] += Number(chosen.value);
+      }
+      const pct = {
+        D: Math.round(raw.D / 30 * 100),
+        I: Math.round(raw.I / 30 * 100),
+        S: Math.round(raw.S / 30 * 100),
+        C: Math.round(raw.C / 30 * 100),
+      };
+      return { raw, pct };
+    }
+
+    function describeDominant(pct) {
+      const entries = Object.entries(pct).sort((a,b)=>b[1]-a[1]);
+      const top = entries[0][1];
+      const dom = entries.filter(([,v])=>v===top).map(([k])=>k).join('/');
+      return { dom, top };
+    }
+
+    const TIP_BANK = {
+      D: [
+        "Set bold goals with clear deadlines; remove blockers fast.",
+        "Give autonomy; measure outcomes, not activity.",
+        "Channel urgency into sprints; agree on 'definition of done.'"
+      ],
+      I: [
+        "Use workshops and demos to align stakeholders.",
+        "Pair with a detail-oriented partner for follow-through.",
+        "Leverage storytelling to drive adoption."
+      ],
+      S: [
+        "Stabilize rituals: weekly 1:1s, clear SOPs, predictable cadences.",
+        "Coach through change with step-by-step transitions.",
+        "Use checklists to protect quality during busy periods."
+      ],
+      C: [
+        "Define standards and acceptance criteria up front.",
+        "Automate reviews (linting, templates, QA gates) to scale quality.",
+        "Make decisions with data; publish dashboards."
+      ]
+    };
+
+    function renderScores(pct) {
+      scoreCards.innerHTML = "";
+      const order = ['D','I','S','C'];
+      const names = { D: 'Dominance', I: 'Influence', S: 'Steadiness', C: 'Conscientiousness' };
+      order.forEach(trait => {
+        const card = document.createElement('div');
+        card.className = 'score';
+        card.innerHTML = `
+          <h3>${trait} — ${names[trait]}</h3>
+          <div class="meter"><div style="width:${pct[trait]}%"></div></div>
+          <div class="desc">${pct[trait]}%</div>
+        `;
+        scoreCards.appendChild(card);
+      });
+    }
+
+    function renderTips(dom) {
+      tips.innerHTML = "";
+      dom.split('/').forEach(trait => {
+        TIP_BANK[trait].forEach(t => {
+          const el = document.createElement('div');
+          el.className = 'tip';
+          el.textContent = t;
+          tips.appendChild(el);
+        });
+      });
+    }
+
+    function persistDraft() {
+      const info = {
+        fullName: fullName.value, email: email.value, dept: dept.value, project: project.value
+      };
+      const responses = [];
+      for (let i = 1; i <= 24; i++) {
+        const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+        responses.push(chosen ? Number(chosen.value) : null);
+      }
+      localStorage.setItem('creful_disc_draft', JSON.stringify({info, responses}));
+    }
+
+    function loadDraft() {
+      try {
+        const data = JSON.parse(localStorage.getItem('creful_disc_draft') || 'null');
+        if (!data) return;
+        fullName.value = data.info.fullName || "";
+        email.value = data.info.email || "";
+        dept.value = data.info.dept || "";
+        project.value = data.info.project || "";
+        (data.responses || []).forEach((val, idx) => {
+          if (val) {
+            const i = idx + 1;
+            const radio = document.querySelector(`input[name="q${i}"][value="${val}"]`);
+            if (radio) radio.checked = true;
+          }
+        });
+      } catch (e) { /* ignore */ }
+    }
+
+    function toCsvRow(values) {
+      return values.map(v => `"${String(v).replaceAll('"','""')}"`).join(',');
+    }
+
+    function downloadCsv(data) {
+      const header = [
+        "Timestamp","Full Name","Email","Department","Project",
+        "D_raw","I_raw","S_raw","C_raw",
+        "D_pct","I_pct","S_pct","C_pct","Dominant"
+      ];
+      const row = [
+        new Date().toISOString(),
+        data.info.fullName || "",
+        data.info.email || "",
+        data.info.dept || "",
+        data.info.project || "",
+        data.raw.D, data.raw.I, data.raw.S, data.raw.C,
+        data.pct.D, data.pct.I, data.pct.S, data.pct.C,
+        data.dom
+      ];
+      const csv = [toCsvRow(header), toCsvRow(row)].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const safeName = (data.info.fullName || 'anonymous').replace(/[^a-z0-9-_ ]/gi,'_');
+      a.download = `DISC_CrefulInterior_$${safeName}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Events
+    startBtn.addEventListener('click', () => {
+      hide(document.querySelector('header.hero'));
+      hide(document.getElementById('how'));
+      show(form);
+      show(progress);
+      loadDraft();
+      calcProgress();
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+    howBtn.addEventListener('click', () => show(document.getElementById('how')));
+    closeHow.addEventListener('click', () => hide(document.getElementById('how')));
+    printIntro.addEventListener('click', () => window.print());
+    printBtn && printBtn.addEventListener('click', () => window.print());
+    retake && retake.addEventListener('click', () => window.location.reload());
+
+    document.addEventListener('change', (e) => {
+      if ((e.target.tagName === 'INPUT' && e.target.type === 'radio') || e.target === fullName || e.target === email || e.target === dept || e.target === project) {
+        calcProgress();
+        persistDraft();
+      }
+    });
+
+    saveAndExit.addEventListener('click', () => {
+      persistDraft();
+      alert('Saved this device’s draft. You can return later.');
+    });
+
+    let lastResult = null;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw_and_pct = collectScores();
+      const pct = raw_and_pct.pct;
+      const raw = raw_and_pct.raw;
+      renderScores(pct);
+      const { dom, top } = describeDominant(pct);
+      dominantLabel.textContent = `Dominant style: ${dom}`;
+      renderTips(dom);
+
+      who.textContent = `${fullName.value || 'Anonymous'} • ${dept.value || '—'}${project.value ? ' • ' + project.value : ''}`;
+
+      lastResult = {
+        info: {fullName: fullName.value, email: email.value, dept: dept.value, project: project.value},
+        raw, pct, dom
+      };
+
+      hide(form);
+      show(results);
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+
+    exportCsv.addEventListener('click', () => {
+      if (!lastResult) return alert('Please complete the assessment first.');
+      downloadCsv(lastResult);
+    });
+  </script>
+</body>
+</html>
