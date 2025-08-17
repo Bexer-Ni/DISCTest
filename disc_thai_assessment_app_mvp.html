@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>แบบทดสอบบุคลิกภาพ DISC (Thai) — MVP</title>
+  <style>
+    :root{
+      --bg:#0f172a;
+      --panel:#111827;
+      --ink:#e5e7eb;
+      --muted:#9ca3af;
+      --accent:#38bdf8;
+      --D:#ef4444; /* Red */
+      --I:#facc15; /* Yellow */
+      --S:#22c55e; /* Green */
+      --C:#3b82f6; /* Blue */
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif}
+    .wrap{max-width:880px;margin:24px auto;padding:16px}
+    .card{background:var(--panel);border:1px solid #1f2937;border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    h1,h2{margin:6px 0 14px}
+    label{display:block;margin:8px 0 4px;color:var(--muted)}
+    input[type="text"]{width:100%;padding:10px;background:#0b1220;color:var(--ink);border:1px solid #1f2937;border-radius:10px}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#002233;border:0;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer}
+    .grid{display:grid;gap:12px}
+    .bars{display:grid;gap:10px;margin-top:14px}
+    .bar{height:16px;background:#0b1220;border-radius:999px;overflow:hidden;border:1px solid #1e293b}
+    .bar span{display:block;height:100%}
+    .barD span{background:var(--D)}
+    .barI span{background:var(--I)}
+    .barS span{background:var(--S)}
+    .barC span{background:var(--C)}
+    .result-card{border:1px solid #2b3b57;border-radius:16px;padding:14px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>แบบทดสอบบุคลิกภาพ DISC (Thai)</h1>
+      <div id="intro">
+        <label>ชื่อ</label>
+        <input id="firstName" type="text" />
+        <label>นามสกุล</label>
+        <input id="lastName" type="text" />
+        <button class="btn" id="startBtn">เริ่มทำแบบทดสอบ</button>
+      </div>
+      <form id="quiz" style="display:none"></form>
+      <div id="result" style="display:none">
+        <h2>ผลลัพธ์บุคลิกภาพ DISC</h2>
+        <p id="who" class="muted"></p>
+        <div class="bars">
+          <div class="barD"><b style="color:var(--D)">D — Dominance</b><div class="bar"><span id="barD" style="width:0%"></span></div></div>
+          <div class="barI"><b style="color:var(--I)">I — Influence</b><div class="bar"><span id="barI" style="width:0%"></span></div></div>
+          <div class="barS"><b style="color:var(--S)">S — Steadiness</b><div class="bar"><span id="barS" style="width:0%"></span></div></div>
+          <div class="barC"><b style="color:var(--C)">C — Conscientiousness</b><div class="bar"><span id="barC" style="width:0%"></span></div></div>
+        </div>
+        <div class="result-card">
+          <p><b>ประเภทเด่น:</b> <span id="primaryType"></span></p>
+          <p id="typeSummary" class="muted"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function updateResultBars(pct, primaryKey) {
+      document.getElementById('barD').style.width = pct.D + '%';
+      document.getElementById('barI').style.width = pct.I + '%';
+      document.getElementById('barS').style.width = pct.S + '%';
+      document.getElementById('barC').style.width = pct.C + '%';
+
+      const col = { D:'var(--D)', I:'var(--I)', S:'var(--S)', C:'var(--C)' };
+      document.getElementById('barD').style.backgroundColor = col.D;
+      document.getElementById('barI').style.backgroundColor = col.I;
+      document.getElementById('barS').style.backgroundColor = col.S;
+      document.getElementById('barC').style.backgroundColor = col.C;
+      const pt = document.getElementById('primaryType');
+      pt.style.color = col[primaryKey];
+      pt.style.fontWeight = 'bold';
+    }
+  </script>
+</body>
+</html>
